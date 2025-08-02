@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Automated Pharmacy Machine</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1><i class="fas fa-heartbeat"></i> Automated Pharmacy Machine</h1>
+            <p>Advanced Healthcare Solution for Minor Ailments</p>
+            <div class="status-indicators">
+                <span class="status-badge" id="systemStatus">System Status: READY</span>
+                <span class="status-badge session-badge" id="sessionStatus" style="display: none;">Session Active</span>
+            </div>
+        </header>
+
+        <!-- Welcome Screen -->
+        <div id="welcomeScreen" class="welcome-screen">
+            <div class="welcome-card">
+                <div class="welcome-icon">
+                    <i class="fas fa-stethoscope"></i>
+                </div>
+                <h2>Welcome to APM</h2>
+                <p>Touch the screen or say "Start Health Check" to begin</p>
+                <button id="startSessionBtn" class="btn btn-primary btn-large">
+                    Start Health Assessment
+                </button>
+                <div class="features-grid">
+                    <div class="feature-item">
+                        <i class="fas fa-heartbeat"></i>
+                        <span>Vital Signs Monitoring</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-brain"></i>
+                        <span>AI Diagnostics</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-camera"></i>
+                        <span>Image Analysis</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-pills"></i>
+                        <span>Medication Dispensing</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Interface -->
+        <div id="mainInterface" class="main-interface" style="display: none;">
+            <!-- Navigation Tabs -->
+            <nav class="nav-tabs">
+                <button class="nav-tab active" data-tab="monitoring">
+                    <i class="fas fa-heartbeat"></i> Monitoring
+                </button>
+                <button class="nav-tab" data-tab="symptoms">
+                    <i class="fas fa-clipboard-list"></i> Symptoms
+                </button>
+                <button class="nav-tab" data-tab="treatment">
+                    <i class="fas fa-brain"></i> Treatment
+                </button>
+                <button class="nav-tab" data-tab="dispenser">
+                    <i class="fas fa-pills"></i> Dispenser
+                </button>
+                <button class="nav-tab" data-tab="profile">
+                    <i class="fas fa-user"></i> Profile
+                </button>
+                <button class="nav-tab" data-tab="voice">
+                    <i class="fas fa-microphone"></i> Voice
+                </button>
+            </nav>
+
+            <!-- Tab Content -->
+            <div class="tab-content">
+                <!-- Health Monitoring Tab -->
+                <div id="monitoring" class="tab-pane active">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-activity"></i> Vital Signs Monitoring</h3>
+                            <p>Non-invasive health monitoring using advanced sensors</p>
+                        </div>
+                        <div class="card-body">
+                            <div id="vitalScanArea" class="vital-scan-area">
+                                <p>Place your hand on the sensor pad and remain still</p>
+                                <button id="startVitalScan" class="btn btn-primary btn-large">
+                                    Start Vital Signs Scan
+                                </button>
+                            </div>
+                            <div id="scanningArea" class="scanning-area" style="display: none;">
+                                <div class="scanning-animation">
+                                    <i class="fas fa-heartbeat pulse"></i>
+                                </div>
+                                <p id="scanningText">Scanning: Heart Rate</p>
+                                <div class="progress-bar">
+                                    <div id="scanProgress" class="progress-fill"></div>
+                                </div>
+                                <p id="progressText">0% Complete</p>
+                            </div>
+                            <div id="vitalResults" class="vital-results" style="display: none;">
+                                <div class="vital-grid">
+                                    <div class="vital-card">
+                                        <div class="vital-header">
+                                            <i class="fas fa-heartbeat text-red"></i>
+                                            <span>Heart Rate</span>
+                                            <span id="hrStatus" class="status-badge">Normal</span>
+                                        </div>
+                                        <div class="vital-value">
+                                            <span id="heartRate">--</span>
+                                            <small>bpm</small>
+                                        </div>
+                                    </div>
+                                    <div class="vital-card">
+                                        <div class="vital-header">
+                                            <i class="fas fa-tachometer-alt text-blue"></i>
+                                            <span>Blood Pressure</span>
+                                            <span id="bpStatus" class="status-badge">Normal</span>
+                                        </div>
+                                        <div class="vital-value">
+                                            <span id="bloodPressure">--/--</span>
+                                            <small>mmHg</small>
+                                        </div>
+                                    </div>
+                                    <div class="vital-card">
+                                        <div class="vital-header">
+                                            <i class="fas fa-thermometer-half text-orange"></i>
+                                            <span>Temperature</span>
+                                            <span id="tempStatus" class="status-badge">Normal</span>
+                                        </div>
+                                        <div class="vital-value">
+                                            <span id="temperature">--</span>
+                                            <small>°F</small>
+                                        </div>
+                                    </div>
+                                    <div class="vital-card">
+                                        <div class="vital-header">
+                                            <i class="fas fa-lungs text-cyan"></i>
+                                            <span>Oxygen Saturation</span>
+                                            <span id="o2Status" class="status-badge">Normal</span>
+                                        </div>
+                                        <div class="vital-value">
+                                            <span id="oxygenSat">--</span>
+                                            <small>%</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Symptoms Tab -->
+                <div id="symptoms" class="tab-pane">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-brain"></i> AI-Powered Symptom Analysis</h3>
+                            <p>Select your symptoms for personalized health assessment</p>
+                        </div>
+                        <div class="card-body">
+                            <div class="symptoms-section">
+                                <h4>Common Symptoms</h4>
+                                <div class="symptoms-grid" id="commonSymptoms">
+                                    <!-- Symptoms will be populated by JavaScript -->
+                                </div>
+                            </div>
+                            <div class="symptoms-section">
+                                <h4>Injury-Related Symptoms</h4>
+                                <div class="symptoms-grid" id="injurySymptoms">
+                                    <!-- Symptoms will be populated by JavaScript -->
+                                </div>
+                            </div>
+                            <div class="symptoms-section">
+                                <h4>Image Upload for Injury Assessment</h4>
+                                <div class="image-upload-area" id="imageUploadArea">
+                                    <i class="fas fa-camera"></i>
+                                    <p>Upload an image of your injury for AI analysis</p>
+                                    <button class="btn btn-outline" id="uploadImageBtn">
+                                        <i class="fas fa-upload"></i> Upload Image
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="symptoms-section">
+                                <h4>Additional Information</h4>
+                                <textarea id="additionalInfo" placeholder="Describe any additional symptoms or concerns..." rows="3"></textarea>
+                            </div>
+                            <button id="analyzeSymptoms" class="btn btn-primary btn-large" disabled>
+                                Analyze Symptoms
+                            </button>
+                            <div id="analysisResults" class="analysis-results" style="display: none;">
+                                <!-- Analysis results will be populated by JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Treatment Tab -->
+                <div id="treatment" class="tab-pane">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-pills"></i> Personalized Treatment Recommendations</h3>
+                            <p>AI-generated treatment plan based on your vital signs and symptoms</p>
+                        </div>
+                        <div class="card-body">
+                            <div id="treatmentGenerator" class="treatment-generator">
+                                <div class="vital-summary">
+                                    <div class="vital-summary-item">
+                                        <i class="fas fa-heartbeat text-red"></i>
+                                        <div>
+                                            <div class="label">Heart Rate</div>
+                                            <div id="summaryHR">-- bpm</div>
+                                        </div>
+                                    </div>
+                                    <div class="vital-summary-item">
+                                        <i class="fas fa-thermometer-half text-orange"></i>
+                                        <div>
+                                            <div class="label">Temperature</div>
+                                            <div id="summaryTemp">--°F</div>
+                                        </div>
+                                    </div>
+                                    <div class="vital-summary-item">
+                                        <i class="fas fa-tachometer-alt text-blue"></i>
+                                        <div>
+                                            <div class="label">Blood Pressure</div>
+                                            <div id="summaryBP">--/--</div>
+                                        </div>
+                                    </div>
+                                    <div class="vital-summary-item">
+                                        <i class="fas fa-lungs text-cyan"></i>
+                                        <div>
+                                            <div class="label">Oxygen Sat</div>
+                                            <div id="summaryO2">--%</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <button id="generateTreatment" class="btn btn-primary btn-large">
+                                    Generate Treatment Plan
+                                </button>
+                            </div>
+                            <div id="treatmentPlan" class="treatment-plan" style="display: none;">
+                                <!-- Treatment plan will be populated by JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dispenser Tab -->
+                <div id="dispenser" class="tab-pane">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-box"></i> Automated Medication Dispenser</h3>
+                            <p>Select medications and supplies for automated dispensing</p>
+                        </div>
+                        <div class="card-body">
+                            <div class="dispenser-status">
+                                <div class="status-indicator online">
+                                    <i class="fas fa-check-circle"></i>
+                                    <span>Dispenser Online</span>
+                                </div>
+                                <span class="status-badge">All Systems Operational</span>
+                            </div>
+                            <div id="medicationList" class="medication-list">
+                                <!-- Medications will be populated by JavaScript -->
+                            </div>
+                            <div id="selectionSummary" class="selection-summary" style="display: none;">
+                                <!-- Selection summary will be populated by JavaScript -->
+                            </div>
+                            <div id="dispensingProgress" class="dispensing-progress" style="display: none;">
+                                <div class="dispensing-animation">
+                                    <i class="fas fa-cog fa-spin"></i>
+                                </div>
+                                <h4>Dispensing Items...</h4>
+                                <p>Please wait while items are prepared</p>
+                                <div class="progress-bar">
+                                    <div id="dispenseProgress" class="progress-fill"></div>
+                                </div>
+                                <p id="dispenseProgressText">0% Complete</p>
+                            </div>
+                            <div id="dispensedItems" class="dispensed-items" style="display: none;">
+                                <!-- Dispensed items will be populated by JavaScript -->
+                            </div>
+                            <div class="dispenser-actions">
+                                <button id="dispenseSelected" class="btn btn-primary btn-large" disabled>
+                                    Dispense Selected Items (0)
+                                </button>
+                                <button id="clearSelection" class="btn btn-outline" style="display: none;">
+                                    Clear Selection
+                                </button>
+                            </div>
+                            <div class="safety-notice">
+                                <i class="fas fa-exclamation-triangle"></i>
+                                <div>
+                                    <p><strong>Important Safety Information:</strong></p>
+                                    <ul>
+                                        <li>Read all medication labels and instructions carefully</li>
+                                        <li>Do not exceed recommended dosages</li>
+                                        <li>Consult a healthcare provider if symptoms persist</li>
+                                        <li>Keep medications away from children</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Profile Tab -->
+                <div id="profile" class="tab-pane">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-user"></i> User Profile Management</h3>
+                            <p>Secure healthcare data storage and management</p>
+                        </div>
+                        <div class="card-body">
+                            <div id="noProfile" class="no-profile">
+                                <div class="no-profile-icon">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                                <h4>No User Profile Loaded</h4>
+                                <p>Load an existing profile or create a new one to continue</p>
+                                <div class="profile-actions">
+                                    <button id="loadSampleProfile" class="btn btn-primary">Load Sample Profile</button>
+                                    <button id="createNewProfile" class="btn btn-outline">Create New Profile</button>
+                                </div>
+                            </div>
+                            <div id="profileForm" class="profile-form" style="display: none;">
+                                <!-- Profile form will be populated by JavaScript -->
+                            </div>
+                            <div class="privacy-notice">
+                                <i class="fas fa-shield-alt"></i>
+                                <div>
+                                    <p><strong>Privacy & Security</strong></p>
+                                    <ul>
+                                        <li>All health data is encrypted using AES-256 encryption</li>
+                                        <li>Data is stored securely in HIPAA-compliant cloud storage</li>
+                                        <li>Access is logged and monitored for security</li>
+                                        <li>You can delete your data at any time</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Voice Tab -->
+                <div id="voice" class="tab-pane">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-microphone"></i> Voice-Activated Interface</h3>
+                            <p>Hands-free interaction using voice commands and audio feedback</p>
+                        </div>
+                        <div class="card-body">
+                            <div class="voice-controls">
+                                <button id="voiceButton" class="voice-button">
+                                    <i class="fas fa-microphone"></i>
+                                </button>
+                                <div class="voice-status">
+                                    <span id="voiceStatus" class="status-badge">Ready</span>
+                                    <span id="speakingStatus" class="status-badge" style="display: none;">Speaking</span>
+                                </div>
+                                <p id="voiceInstructions">Press to activate voice command</p>
+                            </div>
+                            <div id="recognizedCommand" class="recognized-command" style="display: none;">
+                                <p>Recognized Command:</p>
+                                <p id="commandText"></p>
+                            </div>
+                            <div class="voice-settings">
+                                <div class="setting-item">
+                                    <i id="audioIcon" class="fas fa-volume-up"></i>
+                                    <span>Audio Feedback</span>
+                                    <button id="toggleAudio" class="btn btn-small">Enabled</button>
+                                </div>
+                            </div>
+                            <div class="voice-commands">
+                                <h4>Available Voice Commands</h4>
+                                <div class="commands-grid" id="voiceCommandsList">
+                                    <!-- Voice commands will be populated by JavaScript -->
+                                </div>
+                            </div>
+                            <div class="conversation-history">
+                                <div class="conversation-header">
+                                    <h4><i class="fas fa-comments"></i> Conversation History</h4>
+                                    <button id="clearHistory" class="btn btn-small btn-outline">Clear History</button>
+                                </div>
+                                <div id="conversationList" class="conversation-list">
+                                    <!-- Conversation will be populated by JavaScript -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- End Session Button -->
+        <button id="endSessionBtn" class="end-session-btn" style="display: none;">
+            End Session
+        </button>
+
+        <!-- Security Notice -->
+        <footer class="security-notice">
+            <i class="fas fa-shield-alt"></i>
+            <span>All health data is encrypted and stored securely</span>
+        </footer>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay" style="display: none;">
+        <div class="loading-spinner">
+            <i class="fas fa-spinner fa-spin"></i>
+        </div>
+        <p id="loadingText">Processing...</p>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
